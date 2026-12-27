@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Bagliora — Design Tokens & Modern CSS Primitives
+   Palette: Crema (#F4EEE6), Bruno Caffè (#1B1210), Rame (#C4693A), Cobalto (#2B3BFF)
+   ========================================================================== */
+
+@property --sheen-pos {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -30%;
+}
+
+@property --spark-scale {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --level-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.5;
+}
+
+:root {
+  /* Core Palette (Hex fallbacks + OKLCH) */
+  --crema: #F4EEE6;
+  --crema-oklch: oklch(0.951 0.012 76.5);
+  --bruno: #1B1210;
+  --bruno-oklch: oklch(0.198 0.019 32.4);
+  --rame: #C4693A;
+  --rame-oklch: oklch(0.605 0.128 45.2);
+  --cobalto: #2B3BFF;
+  --cobalto-oklch: oklch(0.495 0.258 267.5);
+
+  /* Semantic tokens using OKLCH + color-mix() */
+  --bg: var(--crema-oklch, var(--crema));
+  --bg-elevated: color-mix(in oklch, var(--bg) 92%, var(--bruno-oklch, var(--bruno)));
+  --bg-dark: var(--bruno-oklch, var(--bruno));
+  --ink: var(--bruno-oklch, var(--bruno));
+  --ink-muted: color-mix(in oklch, var(--ink) 76%, var(--bg));
+  --ink-faint: color-mix(in oklch, var(--ink) 40%, var(--bg));
+  --ink-on-dark: var(--crema-oklch, var(--crema));
+  --accent: var(--rame-oklch, var(--rame));
+  --accent-on-dark: #E08A5E;
+  --accent-soft: color-mix(in oklch, var(--accent) 18%, var(--bg));
+  --accent-deep: color-mix(in oklch, var(--accent) 78%, var(--bruno-oklch, var(--bruno)));
+  --interactive: var(--cobalto-oklch, var(--cobalto));
+  --hairline: color-mix(in oklch, var(--ink) 16%, transparent);
+  --hairline-dark: color-mix(in oklch, var(--ink-on-dark) 18%, transparent);
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.68rem + 0.2vw, 0.8125rem);
+  --text-sm: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem);
+  --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --text-lg: clamp(1.2rem, 1.05rem + 0.7vw, 1.55rem);
+  --text-xl: clamp(1.65rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-2xl: clamp(2.4rem, 1.6rem + 3.4vw, 4.5rem);
+  --text-hero: clamp(3.4rem, 2rem + 6.8vw, 8.2rem);
+
+  /* Motion (always inertial, never linear) */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 240ms;
+  --dur-med: 520ms;
+  --dur-slow: 900ms;
+
+  /* Layout */
+  --gutter: clamp(1.1rem, 3vw, 3rem);
+  --max-w: 1400px;
+  --radius-card: 2px;
+}
+
+/* Cross-Document View Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: bagliora-vt-out 0.38s var(--ease-silk) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: bagliora-vt-in 0.45s var(--ease-silk) both;
+  }
+}
+
+@keyframes bagliora-vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bagliora-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

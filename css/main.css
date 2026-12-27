@@ -1,0 +1,639 @@
+/* ==========================================================================
+   Bagliora — Editorial Stylesheet ("Luce e Movimento")
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Accessibility: Skip Link & Focus Rings */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--gutter);
+  z-index: 9999;
+  background: var(--bruno);
+  color: var(--crema);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  transition: top var(--dur-fast) var(--ease-silk);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--interactive);
+  outline-offset: 3px;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Title Light Sheen (CSS Scroll-Driven with fallback) */
+.title-sheen {
+  background-image: linear-gradient(
+    110deg,
+    var(--ink) 0%,
+    var(--ink) calc(var(--sheen-pos) - 12%),
+    var(--accent) var(--sheen-pos),
+    var(--ink) calc(var(--sheen-pos) + 12%),
+    var(--ink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-sheen--light {
+  background-image: linear-gradient(
+    110deg,
+    var(--ink-on-dark) 0%,
+    var(--ink-on-dark) calc(var(--sheen-pos) - 12%),
+    var(--accent) var(--sheen-pos),
+    var(--ink-on-dark) calc(var(--sheen-pos) + 12%),
+    var(--ink-on-dark) 100%
+  );
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .title-sheen {
+      animation: sheen-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 65%;
+    }
+  }
+}
+
+@keyframes sheen-sweep {
+  from { --sheen-pos: -20%; }
+  to { --sheen-pos: 120%; }
+}
+
+/* ==========================================================================
+   Logo "Bagliora" + Copper Micro-Spark on the "o"
+   ========================================================================== */
+.brand-logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.7rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1;
+  color: currentColor;
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  position: relative;
+}
+
+.brand-o {
+  position: relative;
+  display: inline-block;
+}
+
+.brand-spark {
+  position: absolute;
+  top: -0.14em;
+  right: -0.12em;
+  width: 0.42em;
+  height: 0.42em;
+  pointer-events: none;
+  color: var(--accent);
+  transform-origin: center;
+  transform: scale(var(--spark-scale, 0)) rotate(-12deg);
+  transition: transform 0.6s var(--ease-spring), filter 0.6s var(--ease-spring);
+}
+
+.brand-logo.is-lit .brand-spark,
+.brand-logo:hover .brand-spark,
+.brand-logo:focus-visible .brand-spark {
+  --spark-scale: 1;
+  transform: scale(1) rotate(0deg);
+  filter: drop-shadow(0 0 8px color-mix(in oklch, var(--accent) 75%, transparent));
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-on-dark);
+  transition: background-color var(--dur-med) var(--ease-silk),
+              color var(--dur-med) var(--ease-silk),
+              border-color var(--dur-med) var(--ease-silk);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background-color: var(--bg);
+  color: var(--ink);
+  border-bottom-color: var(--hairline);
+}
+
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+@media (min-width: 960px) {
+  .site-nav {
+    display: flex;
+  }
+}
+
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: currentColor;
+  text-decoration: none;
+  position: relative;
+  padding-block: 0.25rem;
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-fast) var(--ease-silk);
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Buttons & Magnetic Interaction */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--dur-fast) var(--ease-silk),
+              color var(--dur-fast) var(--ease-silk),
+              border-color var(--dur-fast) var(--ease-silk),
+              transform var(--dur-fast) var(--ease-silk);
+}
+
+.btn-editorial:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--crema);
+}
+
+.btn-editorial--primary {
+  background: var(--bruno);
+  color: var(--crema);
+  border-color: var(--bruno);
+}
+
+.btn-editorial--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-editorial--cobalt {
+  border-color: var(--interactive);
+  color: var(--interactive);
+}
+
+.btn-editorial--cobalt:hover {
+  background: var(--interactive);
+  color: var(--crema);
+}
+
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+}
+
+@media (min-width: 960px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Hero WebGL Section (Asymmetric Editorial)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--bruno);
+  color: var(--crema);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: calc(5.5rem + 2vh) var(--gutter) clamp(2rem, 5vh, 4rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(65% 55% at 74% 38%, color-mix(in oklch, var(--rame) 36%, transparent) 0%, transparent 70%),
+    radial-gradient(50% 60% at 22% 75%, color-mix(in oklch, var(--rame) 18%, transparent) 0%, transparent 72%),
+    var(--bruno);
+}
+
+#hero-webgl {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-grid {
+  max-width: var(--max-w);
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.35fr 0.65fr;
+    align-items: end;
+  }
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: color-mix(in oklch, var(--crema) 78%, transparent);
+  margin-bottom: 1.25rem;
+}
+
+.hero-eyebrow .dot-cobalt {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--interactive);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--interactive) 25%, transparent);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.92;
+  margin: 0;
+  letter-spacing: -0.025em;
+  /* Intentional bleed past left/right edge on desktop */
+  margin-left: -0.04em;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-aside {
+  border-left: 1px solid var(--hairline-dark);
+  padding: 1.25rem 1.5rem;
+  background: color-mix(in oklch, var(--bruno) 62%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-self: end;
+}
+
+.hero-lead {
+  font-size: var(--text-base);
+  color: color-mix(in oklch, var(--crema) 88%, transparent);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.hero-level-strip {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--max-w);
+  width: 100%;
+  margin-inline: auto;
+}
+
+.level-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: color-mix(in oklch, var(--crema) 70%, transparent);
+  overflow-x: auto;
+}
+
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--hairline-dark);
+}
+
+.level-chip i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   Level Ruler Motif & Photo Placeholders
+   ========================================================================== */
+.section-shell {
+  padding: clamp(4rem, 9vw, 8.5rem) var(--gutter);
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.section-title-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 0.96;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.section-title-lg em {
+  font-style: italic;
+}
+
+/* Editorial Photo Placeholder (No Stock Photos) */
+[data-photo] {
+  position: relative;
+  background:
+    linear-gradient(135deg, color-mix(in oklch, var(--accent) 20%, var(--bg)) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+[data-photo]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 47px,
+      color-mix(in oklch, var(--ink) 5%, transparent) 47px 48px
+    );
+  pointer-events: none;
+}
+
+.photo-tag {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  padding: 0.25rem 0.55rem;
+  align-self: flex-start;
+}
+
+.photo-caption {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.15;
+  max-width: 24ch;
+}
+
+/* ==========================================================================
+   Section 2: Manifesto di Ottavia (Scroll Word Illumination)
+   ========================================================================== */
+.manifesto-section {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.manifesto-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .manifesto-layout {
+    grid-template-columns: 0.32fr 0.68fr;
+    gap: 4rem;
+  }
+}
+
+.manifesto-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.35rem + 2.1vw, 3.25rem);
+  line-height: 1.14;
+  margin: 0;
+}
+
+.manifesto-word {
+  color: var(--ink-faint);
+  transition: color 0.35s var(--ease-silk);
+}
+
+.manifesto-word.is-lit {
+  color: var(--ink);
+}
+
+.manifesto-word.is-accent.is-lit {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.manifesto-portrait {
+  aspect-ratio: 3 / 4;
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   Native <dialog> & Popover Styling (Modern Web Guidance compliant)
+   ========================================================================== */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  color: var(--ink);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: min(92vw, 560px);
+  width: 100%;
+  box-shadow: 0 24px 60px color-mix(in oklch, var(--bruno) 22%, transparent);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in oklch, var(--bruno) 65%, transparent);
+}
+
+[popover] {
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 1.25rem;
+  max-width: 340px;
+}
+
+/* ==========================================================================
+   Custom Cursor (Desktop fine pointer only)
+   ========================================================================== */
+.custom-cursor {
+  display: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    background: color-mix(in oklch, var(--accent) 18%, transparent);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate3d(-100px, -100px, 0);
+    transition: width 0.25s var(--ease-silk),
+                height 0.25s var(--ease-silk),
+                border-color 0.25s var(--ease-silk),
+                background-color 0.25s var(--ease-silk);
+  }
+
+  .custom-cursor.is-hovering {
+    width: 38px;
+    height: 38px;
+    border-color: var(--interactive);
+    background: color-mix(in oklch, var(--interactive) 12%, transparent);
+  }
+}
+
+/* ==========================================================================
+   GDPR Cookie Banner
+   ========================================================================== */
+.cookie-banner {
+  position: fixed;
+  bottom: 1rem;
+  right: var(--gutter);
+  left: var(--gutter);
+  max-width: 440px;
+  margin-left: auto;
+  z-index: 500;
+  background: var(--bruno);
+  color: var(--crema);
+  border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent);
+  padding: 0.9rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}

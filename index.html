@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bagliora — Salone di Colore Sartoriale a Torino San Salvario | Ottavia</title>
+  <meta name="description" content="Il colore giusto non si copia. Si disegna su di te. Salone di parrucchiera donna a Torino (San Salvario), specializzato in correzioni colore, balayage e rami su misura." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:title" content="Bagliora — Il colore giusto non si copia. Si disegna su di te." />
+  <meta property="og:description" content="Salone di colore sartoriale a San Salvario, Torino. Consulenza trasparente, test su ciocca e formule scritte davanti a te." />
+
+  <!-- Google Fonts: Instrument Serif, Bricolage Grotesque, Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+
+  <!-- Schema.org HairSalon -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Bagliora",
+    "description": "Salone di parrucchiera donna specializzato in colore sartoriale e correzioni a Torino San Salvario.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via Saluzzo 42",
+      "addressLocality": "Torino",
+      "postalCode": "10125",
+      "addressCountry": "IT"
+    },
+    "telephone": "+39 011 000 4218",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:30",
+        "closes": "19:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "17:30"
+      }
+    ],
+    "priceRange": "€€"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <a href="./index.html" class="brand-logo" aria-label="Bagliora Home">
+      Bagli<span class="brand-o">o<svg class="brand-spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" fill="currentColor" />
+      </svg></span>ra
+    </a>
+
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="#colour-lab">Colour Lab</a>
+      <a href="#prima-dopo">Prima &amp; Dopo</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#metodo">Metodo</a>
+      <a href="#team">Team</a>
+      <a href="#trovaci">San Salvario</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="./prenota.html" class="btn-editorial" data-magnetic>
+        <span>Prenota</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <button type="button" class="mobile-menu-btn" command="show-modal" commandfor="mobile-nav-dialog" aria-label="Apri menu di navigazione">
+        <span class="font-mono-tech">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Dialog -->
+  <dialog id="mobile-nav-dialog" aria-labelledby="mobile-nav-title" closedby="any">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; border-bottom:1px solid var(--hairline); padding-bottom:0.75rem;">
+      <span id="mobile-nav-title" class="font-mono-tech">Bagliora · San Salvario</span>
+      <form method="dialog">
+        <button type="submit" class="btn-editorial" style="padding:0.4rem 0.8rem;" autofocus>Chiudi</button>
+      </form>
+    </div>
+    <nav aria-label="Navigazione mobile" style="display:flex; flex-direction:column; gap:1rem; font-family:var(--font-display); font-size:1.85rem;">
+      <a href="#manifesto" style="color:inherit; text-decoration:none;">Il Manifesto</a>
+      <a href="#colour-lab" style="color:inherit; text-decoration:none;">Colour Lab</a>
+      <a href="#prima-dopo" style="color:inherit; text-decoration:none;">Prima &amp; Dopo</a>
+      <a href="#quiz" style="color:inherit; text-decoration:none;">Quiz Capello</a>
+      <a href="#servizi" style="color:inherit; text-decoration:none;">Menu Servizi</a>
+      <a href="#metodo" style="color:inherit; text-decoration:none;">Il Metodo</a>
+      <a href="#team" style="color:inherit; text-decoration:none;">Team</a>
+      <a href="./prenota.html" style="color:var(--accent); text-decoration:none; font-style:italic;">Prenota ora →</a>
+    </nav>
+  </dialog>
+
+  <main id="main-content">
+    <!-- 1. HERO WEBGL -->
+    <section class="hero" aria-label="Introduzione Bagliora">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="hero-webgl"></canvas>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow font-mono-tech">
+            <span class="dot-cobalt" aria-hidden="true"></span>
+            <span>Torino · San Salvario · Via Saluzzo 42</span>
+          </div>
+          <h1 class="hero-title">
+            Il colore giusto<br />
+            non si <em>copia.</em><br />
+            Si disegna su di te.
+          </h1>
+        </div>
+
+        <aside class="hero-aside">
+          <p class="hero-lead">
+            Siamo un salone di colore sartoriale guidato da Ottavia. Ascoltiamo la storia chimica dei tuoi capelli, facciamo un test su ciocca e scriviamo la formula davanti a te.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
+            <a href="./prenota.html" class="btn-editorial" style="border-color:var(--crema); color:var(--crema);" data-magnetic>
+              <span>Prenota consulenza</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#colour-lab" class="font-mono-tech" style="color:var(--crema); text-decoration:none; border-bottom:1.5px solid var(--accent); padding-bottom:2px;">
+              Simula in Colour Lab
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-level-strip">
+        <span class="font-mono-tech" style="color:color-mix(in oklch, var(--crema) 70%, transparent);">
+          Scala Livelli 1–10 · Luce Naturale
+        </span>
+        <div class="level-scale" id="hero-level-scale" aria-label="Scala cromatica dei livelli da 1 a 10"></div>
+      </div>
+    </section>
+
+    <!-- 2. MANIFESTO DI OTTAVIA -->
+    <section id="manifesto" class="section-shell manifesto-section" aria-labelledby="manifesto-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent);">01 · Il Manifesto di Ottavia</span>
+          <h2 id="manifesto-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+            Basta preventivi <em>a sorpresa.</em>
+          </h2>
+        </div>
+        <span class="font-mono-tech" style="color:var(--ink-muted);">Scorri per leggere</span>
+      </div>
+
+      <div class="manifesto-layout">
+        <div>
+          <p class="font-mono-tech" style="color:var(--ink-muted); margin-top:0;">
+            Ottavia · Titolare &amp; Colorist
+          </p>
+          <div class="manifesto-portrait" data-photo="ottavia-manifesto">
+            <span class="photo-tag">FOTO: Ottavia in salone</span>
+            <span class="photo-caption">“Prima guardiamo la fibra alla luce vera. Poi decidiamo se e quanto schiarire.”</span>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center;">
+          <p id="manifesto-copy" class="manifesto-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COLOUR LAB -->
+    <section id="colour-lab" class="lab-section" aria-labelledby="lab-heading">
+      <div class="lab-inner">
+        <div class="section-header-row" style="border-bottom-color:var(--hairline-dark);">
+          <div>
+            <span class="font-mono-tech" style="color:var(--accent);">02 · Colour Lab in 3 Passi</span>
+            <h2 id="lab-heading" class="section-title-lg title-sheen title-sheen--light" style="margin-top:0.4rem;">
+              Simula la tua <em>scheda colore.</em>
+            </h2>
+          </div>
+          <span class="font-mono-tech" style="color:color-mix(in oklch, var(--crema) 65%, transparent);">
+            Stima trasparente · Prezzo “da”
+          </span>
+        </div>
+
+        <div id="colour-lab-app"></div>
+      </div>
+    </section>
+
+    <!-- 4. PRIMA E DOPO -->
+    <section id="prima-dopo" class="section-shell ba-section" aria-labelledby="ba-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent);">03 · Casi Reali &amp; Formule</span>
+          <h2 id="ba-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+            Prima, durante, <em>dopo.</em>
+          </h2>
+        </div>
+        <span class="font-mono-tech" style="color:var(--ink-muted);">Trascina o usa le frecce ← →</span>
+      </div>
+
+      <div id="before-after-app"></div>
+    </section>
+
+    <!-- 5. QUIZ "Che capello hai?" -->
+    <section id="quiz" class="quiz-section" aria-labelledby="quiz-heading">
+      <div class="section-shell quiz-shell">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent-deep);">04 · Diagnosi Rapida</span>
+          <h2 id="quiz-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+            Che capello <em>hai?</em>
+          </h2>
+          <p style="margin-top:1rem; color:var(--ink-muted); max-width:34ch;">
+            Cinque domande oneste per capire da dove partiamo e scriverti su WhatsApp senza giri di parole.
+          </p>
+        </div>
+
+        <div id="quiz-app"></div>
+      </div>
+    </section>
+
+    <!-- 6. SERVIZI (Menu tipografico) -->
+    <section id="servizi" class="section-shell services-section" aria-labelledby="services-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent-deep);">05 · Carta del Colore · Torino</span>
+          <h2 id="services-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+            Menu <em>servizi.</em>
+          </h2>
+        </div>
+        <span class="font-mono-tech" style="color:var(--ink-muted);">Prezzi trasparenti “da” · Passa sopra per l’anteprima</span>
+      </div>
+
+      <div id="services-app"></div>
+    </section>
+
+    <!-- 7. METODO -->
+    <section id="metodo" class="method-section" aria-labelledby="method-heading">
+      <div class="method-inner">
+        <div class="section-header-row" style="border-bottom-color:var(--hairline-dark);">
+          <div>
+            <span class="font-mono-tech" style="color:var(--accent-on-dark);">06 · Come Lavoriamo</span>
+            <h2 id="method-heading" class="section-title-lg title-sheen title-sheen--light" style="margin-top:0.4rem;">
+              Il metodo in <em>4 tappe.</em>
+            </h2>
+          </div>
+          <span class="font-mono-tech method-mobile-hint" style="color:color-mix(in oklch, var(--crema) 75%, transparent);">
+            Su mobile: scorri lateralmente →
+          </span>
+        </div>
+
+        <div id="method-app"></div>
+      </div>
+    </section>
+
+    <!-- 8. TEAM -->
+    <section id="team" class="section-shell team-section" aria-labelledby="team-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent-deep);">07 · Le Mani in Salone</span>
+          <h2 id="team-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+            Ottavia &amp; il <em>team.</em>
+          </h2>
+        </div>
+        <span class="font-mono-tech" style="color:var(--ink-muted);">Zero turni frenetici · Un’ora di ascolto reale</span>
+      </div>
+
+      <div id="team-app"></div>
+    </section>
+
+    <!-- 9. VOCI DALLA POLTRONA (Recensioni come campioni colore) -->
+    <section id="recensioni" class="reviews-section" aria-labelledby="reviews-heading">
+      <div class="section-shell">
+        <div class="section-header-row">
+          <div>
+            <span class="font-mono-tech" style="color:var(--accent-deep);">08 · Voci dalla Poltrona</span>
+            <h2 id="reviews-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+              Otto storie, <em>otto formule.</em>
+            </h2>
+          </div>
+          <span class="font-mono-tech" style="color:var(--ink-muted);">Ogni recensione porta il colore del servizio</span>
+        </div>
+
+        <div id="reviews-app"></div>
+      </div>
+    </section>
+
+    <!-- 10. TROVACI (San Salvario, Torino) -->
+    <section id="trovaci" class="section-shell" aria-labelledby="find-heading">
+      <div class="section-header-row">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent-deep);">09 · Torino · San Salvario</span>
+          <h2 id="find-heading" class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+            Passa in <em>Via Saluzzo.</em>
+          </h2>
+        </div>
+        <a href="./prenota.html" class="btn-editorial btn-editorial--primary">Prenota un posto →</a>
+      </div>
+
+      <div class="find-grid">
+        <div>
+          <p style="font-size:var(--text-lg); margin-top:0; font-family:var(--font-display);">
+            Via Saluzzo 42, 10125 Torino<br />
+            <span style="font-style:italic; color:var(--accent-deep);">A tre minuti da Metro Marconi</span>
+          </p>
+          <p style="color:var(--ink-muted);">
+            Cortile interno luminoso con luce naturale da nord — quella giusta per valutare i sottotoni senza lampade ingannevoli.
+          </p>
+          <div id="salon-hours-list" style="margin-top:1.5rem;"></div>
+          <p class="font-mono-tech" style="margin-top:1.25rem; color:var(--ink-muted);">
+            Tel / WhatsApp: +39 011 000 4218 · ottavia@bagliora-torino.it
+          </p>
+        </div>
+
+        <div data-photo="salone-san-salvario" style="min-height:320px;">
+          <span class="photo-tag">FOTO: Interno salone San Salvario — specchi a tutta altezza e banco colore</span>
+          <span class="photo-caption">“Luce naturale da nord, poltrone comode e nessun odore chimico pungente.”</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER REATTIVO AL CURSORE -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.5rem; border-bottom:1px solid var(--hairline-dark); padding-bottom:1.5rem;">
+        <div>
+          <span class="font-mono-tech" style="color:var(--accent-on-dark);">Bagliora · Torino San Salvario</span>
+          <p style="margin:0.4rem 0 0; color:color-mix(in oklch, var(--crema) 78%, transparent); max-width:36ch;">
+            Il colore giusto non si copia. Si disegna su di te.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center;" class="font-mono-tech">
+          <a href="./prenota.html" style="color:var(--crema); text-decoration:none;">Prenota</a>
+          <a href="#colour-lab" style="color:var(--crema); text-decoration:none;">Colour Lab</a>
+          <a href="#servizi" style="color:var(--crema); text-decoration:none;">Servizi</a>
+          <a href="./privacy.html" style="color:var(--accent-on-dark); text-decoration:none;">Privacy &amp; Cookie</a>
+        </div>
+      </div>
+
+      <div id="footer-giant-word" class="footer-giant" aria-label="Bagliora">Bagliora</div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-size:var(--text-xs);" class="font-mono-tech">
+        <span>© <span id="footer-year">2026</span> Bagliora · Ottavia</span>
+        <span>Via Saluzzo 42 · Torino</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Explicit AR Camera Consent Dialog -->
+  <dialog id="ar-consent-dialog" aria-labelledby="ar-dialog-title" closedby="any">
+    <h3 id="ar-dialog-title" class="font-display" style="font-size:var(--text-xl); margin:0 0 0.75rem;">
+      Attiva la prova colore locale
+    </h3>
+    <p style="font-size:var(--text-sm); color:var(--ink-muted); margin:0 0 1.25rem;">
+      La fotocamera viene usata esclusivamente in tempo reale nel tuo browser per simulare il riflesso scelto. Nessuna foto o flusso video viene salvato o inviato ai nostri server.
+      <a href="./privacy.html#camera" style="color:var(--accent);">Leggi i dettagli privacy</a>.
+    </p>
+    <form method="dialog" style="display:flex; justify-content:flex-end; gap:0.75rem;">
+      <button type="submit" value="cancel" class="btn-editorial" autofocus>Annulla</button>
+      <button type="submit" value="allow" class="btn-editorial btn-editorial--primary">Consenti fotocamera locale</button>
+    </form>
+  </dialog>
+
+  <!-- GDPR Cookie Banner -->
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Preferenze cookie" hidden>
+    <p style="margin:0; font-size:var(--text-sm); max-width:46ch;">
+      Usiamo solo cookie tecnici essenziali. Nessun tracciamento pubblicitario o fotocamera viene attivato senza il tuo consenso esplicito.
+      <a href="./privacy.html" style="color:var(--accent); text-underline-offset:3px;">Informativa privacy</a>.
+    </p>
+    <div style="display:flex; gap:0.6rem;">
+      <button type="button" class="btn-editorial" style="border-color:var(--crema); color:var(--crema); padding:0.5rem 0.9rem;" data-consent="essential">Solo essenziali</button>
+      <button type="button" class="btn-editorial" style="background:var(--accent); border-color:var(--accent); color:var(--crema); padding:0.5rem 0.9rem;" data-consent="accept">Accetta</button>
+    </div>
+  </aside>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

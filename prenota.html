@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prenota Consulenza o Colore — Bagliora Torino San Salvario</title>
+  <meta name="description" content="Prenota la tua consulenza cromatica o il tuo appuntamento di colore da Bagliora a Torino, San Salvario." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Salta alla prenotazione</a>
+
+  <header class="site-header is-scrolled" data-solid="true">
+    <a href="./index.html" class="brand-logo" aria-label="Torna alla Home Bagliora">
+      Bagli<span class="brand-o">o<svg class="brand-spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" fill="currentColor" />
+      </svg></span>ra
+    </a>
+    <nav class="site-nav" aria-label="Navigazione">
+      <a href="./index.html#colour-lab">Colour Lab</a>
+      <a href="./index.html#servizi">Servizi</a>
+      <a href="./index.html#trovaci">San Salvario</a>
+      <a href="./privacy.html">Privacy</a>
+    </nav>
+    <a href="./index.html" class="btn-editorial">← Torna al salone</a>
+  </header>
+
+  <main id="main-content" class="section-shell" style="padding-top:7.5rem;">
+    <div class="section-header-row">
+      <div>
+        <span class="font-mono-tech" style="color:var(--accent-deep);">Prenotazione · 3 Passi</span>
+        <h1 class="section-title-lg title-sheen" style="margin-top:0.4rem;">
+          Disegniamo il tuo <em>appuntamento.</em>
+        </h1>
+      </div>
+      <span class="font-mono-tech" style="color:var(--ink-muted);">Via Saluzzo 42 · Torino</span>
+    </div>
+
+    <div id="booking-app"></div>
+  </main>
+
+  <script type="module" src="./js/booking.js"></script>
+</body>
+</html>

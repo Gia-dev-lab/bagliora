@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy, Cookie e Fotocamera Locale — Bagliora Torino</title>
+  <meta name="description" content="Informativa sulla privacy GDPR, gestione dei cookie tecnici e trattamento locale della fotocamera AR per Bagliora." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+</head>
+<body>
+  <header class="site-header is-scrolled" data-solid="true">
+    <a href="./index.html" class="brand-logo" aria-label="Torna alla Home Bagliora">
+      Bagli<span class="brand-o">o<svg class="brand-spark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" fill="currentColor" />
+      </svg></span>ra
+    </a>
+    <a href="./index.html" class="btn-editorial">← Torna al salone</a>
+  </header>
+
+  <main class="section-shell" style="padding-top:7.5rem; max-width:860px;">
+    <span class="font-mono-tech" style="color:var(--accent-deep);">GDPR · Trasparenza Dati</span>
+    <h1 class="section-title-lg" style="margin-top:0.4rem;">Privacy &amp; <em>Fotocamera Locale.</em></h1>
+
+    <section style="margin-top:2.5rem; border-top:1px solid var(--hairline); padding-top:1.5rem;">
+      <h2 class="font-display" style="font-size:var(--text-xl); margin:0 0 0.75rem;">1. Titolare del trattamento</h2>
+      <p>Bagliora (titolare Ottavia), Via Saluzzo 42, 10125 Torino (San Salvario). Email: <a href="mailto:ottavia@bagliora-torino.it" style="color:var(--accent-deep);">ottavia@bagliora-torino.it</a>.</p>
+    </section>
+
+    <section style="margin-top:2rem; border-top:1px solid var(--hairline); padding-top:1.5rem;">
+      <h2 class="font-display" style="font-size:var(--text-xl); margin:0 0 0.75rem;">2. Cookie e tracciamento</h2>
+      <p>Questo sito non carica script di profilazione o pixel pubblicitari prima del tuo consenso esplicito. Memorizziamo esclusivamente la tua preferenza cookie nel <code>localStorage</code> del browser.</p>
+      <button type="button" id="reset-consent-btn" class="btn-editorial" style="margin-top:0.75rem;">Ripristina preferenze cookie</button>
+    </section>
+
+    <section id="camera" style="margin-top:2rem; border-top:1px solid var(--hairline); padding-top:1.5rem;">
+      <h2 class="font-display" style="font-size:var(--text-xl); margin:0 0 0.75rem;">3. Informativa specifica per la fotocamera AR (Colour Lab)</h2>
+      <p>La funzione opzionale di prova riflesso in Colour Lab richiede il tuo consenso esplicito tramite finestra di dialogo dedicata prima di accedere a <code>navigator.mediaDevices.getUserMedia</code>.</p>
+      <p>Tutta l’elaborazione visiva avviene <strong>esclusivamente in locale sul tuo dispositivo</strong>. Nessun fotogramma, immagine o dato biometrico viene registrato, archiviato o trasmesso a server esterni.</p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initCore } from './js/core.js';
+    initCore();
+    document.getElementById('reset-consent-btn')?.addEventListener('click', () => {
+      localStorage.removeItem('bagliora_consent');
+      window.location.href = './index.html';
+    });
+  </script>
+</body>
+</html>
