@@ -307,10 +307,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(65% 55% at 74% 38%, color-mix(in oklch, var(--rame) 36%, transparent) 0%, transparent 70%),
-    radial-gradient(50% 60% at 22% 75%, color-mix(in oklch, var(--rame) 18%, transparent) 0%, transparent 72%),
-    var(--bruno);
+  background-color: var(--bruno);
   overflow: hidden;
 }
 
@@ -320,31 +317,20 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 24%;
+  object-position: 62% 20%;
   display: block;
   transform: scale(1.02);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-media {
-    animation: hero-drift 22s ease-in-out infinite alternate;
+    animation: hero-drift 24s ease-in-out infinite alternate;
   }
 }
 
 @keyframes hero-drift {
   from { transform: scale(1.02) translate3d(0, 0, 0); }
-  to   { transform: scale(1.08) translate3d(-1.5%, -0.8%, 0); }
-}
-
-#hero-webgl {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  mix-blend-mode: screen;
-  opacity: 0.42;
-  pointer-events: none;
+  to   { transform: scale(1.07) translate3d(-1.2%, -0.6%, 0); }
 }
 
 .hero-scrim {
@@ -352,8 +338,8 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(95deg, rgba(27, 18, 16, 0.82) 0%, rgba(27, 18, 16, 0.46) 52%, rgba(27, 18, 16, 0.24) 100%),
-    linear-gradient(to top, rgba(27, 18, 16, 0.86) 0%, rgba(27, 18, 16, 0.14) 38%, rgba(27, 18, 16, 0.42) 100%);
+    linear-gradient(95deg, rgba(27, 18, 16, 0.78) 0%, rgba(27, 18, 16, 0.36) 50%, rgba(27, 18, 16, 0.16) 100%),
+    linear-gradient(to top, rgba(27, 18, 16, 0.84) 0%, rgba(27, 18, 16, 0.08) 38%, rgba(27, 18, 16, 0.38) 100%);
 }
 
 .hero-grid {

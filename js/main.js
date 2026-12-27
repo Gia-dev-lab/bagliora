@@ -1,5 +1,4 @@
 import { initCore } from './core.js';
-import { initHeroWebGL } from './hero-webgl.js';
 import { initManifesto } from './manifesto.js';
 import { initColourLab } from './colour-lab.js';
 import { initBeforeAfter } from './before-after.js';
@@ -21,7 +20,6 @@ function renderHeroLevelStrip() {
 document.addEventListener('DOMContentLoaded', () => {
   initCore();
   renderHeroLevelStrip();
-  initHeroWebGL();
   initManifesto();
   initColourLab();
   initBeforeAfter();
