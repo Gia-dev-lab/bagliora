@@ -35,7 +35,10 @@ export function initMethod() {
     <div class="method-desktop-grid">
       <aside class="method-sticky-visual" id="method-visual-box" aria-live="polite">
         <span class="font-mono-tech" style="color:var(--accent-on-dark);" id="method-visual-step">Tappa 01 / 04</span>
-        <div id="method-svg-slot" style="margin-block:1.5rem;">${SVGS[0]}</div>
+        <div class="method-photo-frame">
+          <img id="method-visual-img" src="${METHOD_STEPS[0].photoUrl}" alt="${METHOD_STEPS[0].photoAlt}" width="800" height="533" loading="lazy" decoding="async" />
+        </div>
+        <div id="method-svg-slot" style="margin-block:1rem; display:none;">${SVGS[0]}</div>
         <h3 class="font-display" id="method-visual-title" style="font-size:var(--text-xl); margin:0;">${METHOD_STEPS[0].title}</h3>
       </aside>
 
@@ -43,6 +46,9 @@ export function initMethod() {
         ${METHOD_STEPS.map(
           (m, idx) => `
           <article class="method-step-card${idx === 0 ? ' is-active' : ''}" data-method-idx="${idx}">
+            <div class="method-mobile-photo">
+              <img src="${m.photoUrl}" alt="${m.photoAlt}" width="800" height="533" loading="lazy" decoding="async" />
+            </div>
             <span class="font-mono-tech" style="color:var(--accent-on-dark);">Tappa ${m.step}</span>
             <h3 class="font-display" style="font-size:var(--text-xl); margin:0.35rem 0 0.25rem;">${m.title}</h3>
             <p class="font-mono-tech" style="margin:0 0 0.75rem; color:color-mix(in oklch, var(--crema) 70%, transparent);">${m.subtitle}</p>
@@ -56,7 +62,7 @@ export function initMethod() {
   const cards = Array.from(root.querySelectorAll('.method-step-card'));
   const stepLabel = root.querySelector('#method-visual-step');
   const titleLabel = root.querySelector('#method-visual-title');
-  const svgSlot = root.querySelector('#method-svg-slot');
+  const imgEl = root.querySelector('#method-visual-img');
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -66,7 +72,10 @@ export function initMethod() {
         cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
         if (stepLabel) stepLabel.textContent = `Tappa ${METHOD_STEPS[idx].step} / 04`;
         if (titleLabel) titleLabel.textContent = METHOD_STEPS[idx].title;
-        if (svgSlot) svgSlot.innerHTML = SVGS[idx];
+        if (imgEl && METHOD_STEPS[idx].photoUrl) {
+          imgEl.src = METHOD_STEPS[idx].photoUrl;
+          imgEl.alt = METHOD_STEPS[idx].photoAlt;
+        }
       });
     },
     { rootMargin: '-15% 0px -65% 0px', threshold: 0.1 }

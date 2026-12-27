@@ -29,6 +29,8 @@ export function initBeforeAfter() {
             class="ba-img"
             src="${item.photoUrl}"
             alt="Prima: ${item.title}"
+            width="${item.photoWidth || 800}"
+            height="${item.photoHeight || 600}"
             loading="lazy"
             decoding="async"
             style="object-position:${item.photoPosition || '50% 25%'}; filter:${item.beforeFilter || 'none'};"
@@ -46,6 +48,8 @@ export function initBeforeAfter() {
             class="ba-img"
             src="${item.photoUrl}"
             alt=""
+            width="${item.photoWidth || 800}"
+            height="${item.photoHeight || 600}"
             loading="lazy"
             decoding="async"
             style="object-position:${item.photoPosition || '50% 25%'}; filter:${item.afterFilter || 'none'};"
@@ -53,7 +57,7 @@ export function initBeforeAfter() {
           <div class="ba-scrim" aria-hidden="true"></div>
           <span class="photo-tag" style="color:var(--bruno); align-self:flex-end;">DOPO · ${item.afterLabel}</span>
           <div class="ba-copy" style="align-self:flex-end; text-align:right; max-width:32ch;">
-            <span class="font-mono-tech">Risultato Bagliora</span>
+            <span class="font-mono-tech">Risultato Bagliora · Luce naturale</span>
             <p class="font-display" style="font-size:var(--text-lg); font-style:italic; margin:0.25rem 0 0;">${item.finalPrice} · ${item.duration}</p>
           </div>
         </div>

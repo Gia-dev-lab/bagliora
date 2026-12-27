@@ -19,6 +19,8 @@ export function initTeam() {
               class="photo-media"
               src="${m.photoUrl}"
               alt="${m.photoAlt}"
+              width="${m.photoWidth || 800}"
+              height="${m.photoHeight || 1000}"
               loading="lazy"
               decoding="async"
               style="object-position:${m.photoPosition || '50% 25%'};"

@@ -19,7 +19,12 @@ export function initServicesMenu() {
 
     panel.innerHTML = `
       <div class="service-preview-swatch" style="background:${svc.swatch}">
-        <span class="photo-tag" style="position:absolute; bottom:0.75rem; left:0.75rem; right:0.75rem; width:fit-content;">${svc.code} · ${svc.techTag}</span>
+        ${
+          svc.previewImg
+            ? `<img class="service-preview-img" src="${svc.previewImg}" alt="${svc.previewAlt || svc.name}" width="800" height="533" loading="lazy" decoding="async" />`
+            : ''
+        }
+        <span class="photo-tag" style="position:absolute; bottom:0.75rem; left:0.75rem; right:0.75rem; width:fit-content; z-index:2;">${svc.code} · ${svc.techTag}</span>
       </div>
       <div>
         <h3 class="font-display" style="font-size:var(--text-xl); margin:0 0 0.4rem; line-height:1.05;">${svc.name}</h3>
