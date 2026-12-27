@@ -14,7 +14,15 @@ export function initTeam() {
       ${TEAM.map(
         (m, idx) => `
         <article class="team-card${idx % 2 === 1 ? ' team-card--offset' : ''}">
-          <div class="team-photo" data-photo="team-${m.id}">
+          <div class="team-photo has-photo" data-photo="team-${m.id}">
+            <img
+              class="photo-media"
+              src="${m.photoUrl}"
+              alt="${m.photoAlt}"
+              loading="lazy"
+              decoding="async"
+              style="object-position:${m.photoPosition || '50% 25%'};"
+            />
             <span class="photo-tag">${m.photoLabel}</span>
             <span class="photo-caption">${m.role}</span>
           </div>

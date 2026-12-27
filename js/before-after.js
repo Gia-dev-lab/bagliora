@@ -25,16 +25,34 @@ export function initBeforeAfter() {
 
       <div class="ba-stage" style="--ba-pos:${splitPos}%; --ba-before:${item.beforeHex}; --ba-after:${item.afterHex};">
         <div class="ba-layer ba-layer--before">
-          <span class="photo-tag" style="color:var(--bruno);">PRIMA · ${item.beforeLabel.replace('FOTO: Prima — ', '')}</span>
-          <div style="max-width:34ch;">
+          <img
+            class="ba-img"
+            src="${item.photoUrl}"
+            alt="Prima: ${item.title}"
+            loading="lazy"
+            decoding="async"
+            style="object-position:${item.photoPosition || '50% 25%'}; filter:${item.beforeFilter || 'none'};"
+          />
+          <div class="ba-scrim" aria-hidden="true"></div>
+          <span class="photo-tag" style="color:var(--bruno);">PRIMA · ${item.beforeLabel}</span>
+          <div class="ba-copy" style="max-width:34ch;">
             <span class="font-mono-tech">${item.clientAge}</span>
             <h3 class="font-display" style="font-size:var(--text-xl); margin:0.25rem 0 0;">${item.title}</h3>
           </div>
         </div>
 
         <div class="ba-layer ba-layer--after" aria-hidden="true">
-          <span class="photo-tag" style="color:var(--bruno); align-self:flex-end;">DOPO · ${item.afterLabel.replace('FOTO: Dopo — ', '')}</span>
-          <div style="align-self:flex-end; text-align:right; max-width:32ch;">
+          <img
+            class="ba-img"
+            src="${item.photoUrl}"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style="object-position:${item.photoPosition || '50% 25%'}; filter:${item.afterFilter || 'none'};"
+          />
+          <div class="ba-scrim" aria-hidden="true"></div>
+          <span class="photo-tag" style="color:var(--bruno); align-self:flex-end;">DOPO · ${item.afterLabel}</span>
+          <div class="ba-copy" style="align-self:flex-end; text-align:right; max-width:32ch;">
             <span class="font-mono-tech">Risultato Bagliora</span>
             <p class="font-display" style="font-size:var(--text-lg); font-style:italic; margin:0.25rem 0 0;">${item.finalPrice} · ${item.duration}</p>
           </div>

@@ -482,6 +482,44 @@ body {
   pointer-events: none;
 }
 
+[data-photo].has-photo {
+  background: var(--bruno);
+  color: var(--crema);
+}
+
+[data-photo].has-photo::before {
+  display: none;
+}
+
+[data-photo].has-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(27, 18, 16, 0.84) 0%,
+    rgba(27, 18, 16, 0.25) 42%,
+    rgba(27, 18, 16, 0.14) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.photo-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  transition: transform 0.7s var(--ease-silk);
+}
+
+[data-photo].has-photo:hover .photo-media {
+  transform: scale(1.03);
+}
+
 .photo-tag {
   position: relative;
   z-index: 1;
@@ -490,6 +528,7 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--bg);
+  color: var(--ink);
   border: 1px solid var(--hairline);
   padding: 0.25rem 0.55rem;
   align-self: flex-start;
